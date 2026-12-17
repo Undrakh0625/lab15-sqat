@@ -70,6 +70,28 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: 0-д хуваахад IllegalArgumentException")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(5, 0));
+        IllegalArgumentException ex =
+                assertThrows(IllegalArgumentException.class, () -> calc.divide(5, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: 0-ийг хуваах, сөрөг хуваагч")
+    void divideZeroDividendAndNegativeDivisor() {
+        assertEquals(0, calc.divide(0, 5));
+        assertEquals(-3, calc.divide(7, -2));
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ээс хэтэрвэл ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: Integer.MIN_VALUE / -1 overflow-д ArithmeticException")
+    void divideOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
     }
 }
