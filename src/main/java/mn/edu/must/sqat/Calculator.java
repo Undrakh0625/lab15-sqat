@@ -22,4 +22,9 @@ public final class Calculator {
 
     // TODO (PR #1): divide(int a, int b) нэмэх
     //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+
+    public double Percent_Of(int a, int b) {
+        if (b == 0) return 0;
+        return a*100.0/b;
+    }
 }
